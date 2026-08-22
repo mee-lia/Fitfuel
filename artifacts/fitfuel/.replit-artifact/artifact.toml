@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "FitFuel"
+description = "A responsive anonymous nutrition planner that turns body stats, fitness goals, and regional food preferences into age-aware daily targets and a sample meal plan."
+version = "1.0.0"
+id = "artifacts/fitfuel"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20940
+
+[services.development]
+run = "pnpm --filter @workspace/fitfuel run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/fitfuel", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/fitfuel/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20940"
+BASE_PATH = "/"
